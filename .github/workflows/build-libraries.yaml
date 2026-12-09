@@ -1,0 +1,40 @@
+name: Build Libraries
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      packages: ${{ steps.filter.outputs.packages }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/changed-packages
+        id: filter
+
+  build:
+    needs: changes
+    if: needs.changes.outputs.packages != '[]'
+    permissions:
+      contents: write
+    name: Build @sama/${{ matrix.package }} Library
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(needs.changes.outputs.packages) }}
+    uses: Samasource/infra/.github/workflows/library-build.yaml@add-preview-library
+    with:
+      src-dir: "projects/${{ matrix.package }}"
+      pkg-name: "@sama/${{ matrix.package }}"
+      dist-dir: "dist/${{ matrix.package }}"
+    secrets: inherit

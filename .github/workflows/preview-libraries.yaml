@@ -1,0 +1,41 @@
+name: Preview Libraries
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  actions: write
+  pull-requests: write
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      packages: ${{ steps.filter.outputs.packages }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/changed-packages
+        id: filter
+
+  preview:
+    needs: changes
+    if: needs.changes.outputs.packages != '[]'
+    name: Preview @sama/${{ matrix.package }} Library
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(needs.changes.outputs.packages) }}
+    uses: Samasource/infra/.github/workflows/library-preview.yaml@add-preview-library
+    with:
+      src-dir: "projects/${{ matrix.package }}"
+      pkg-name: "@sama/${{ matrix.package }}"
+      dist-dir: "dist/${{ matrix.package }}"
+      pr-number: ${{ github.event.pull_request.number }}
+    secrets: inherit

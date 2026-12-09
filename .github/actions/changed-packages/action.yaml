@@ -1,0 +1,35 @@
+name: Changed packages
+description: Returns a JSON array with the names of the packages under projects/ that have changed files.
+
+outputs:
+  packages:
+    description: 'JSON array of changed package directory names, e.g. ["js-core","ng-core"]'
+    value: ${{ steps.filter.outputs.changes }}
+
+runs:
+  using: composite
+  steps:
+    - uses: dorny/paths-filter@v4
+      id: filter
+      with:
+        filters: |
+          app-state:
+            - 'projects/app-state/**'
+          eslint-config-ng:
+            - 'projects/eslint-config-ng/**'
+          js-core:
+            - 'projects/js-core/**'
+          micro-dash:
+            - 'projects/micro-dash/**'
+          ng-app-state:
+            - 'projects/ng-app-state/**'
+          ng-core:
+            - 'projects/ng-core/**'
+          ng-dev:
+            - 'projects/ng-dev/**'
+          ng-mat-core:
+            - 'projects/ng-mat-core/**'
+          rxjs-core:
+            - 'projects/rxjs-core/**'
+          signal-store:
+            - 'projects/signal-store/**'
