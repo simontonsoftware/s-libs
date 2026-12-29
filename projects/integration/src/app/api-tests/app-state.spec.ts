@@ -14,6 +14,7 @@ import { expectTypeOf } from 'expect-type';
 describe('app-state', () => {
   it('has PersistenceCodec', () => {
     staticTest(() => {
+      // eslint-disable-next-line @typescript-eslint/no-deprecated
       expectTypeOf<PersistenceCodec<number, string>>();
     });
   });

@@ -8,3 +8,4 @@ export {
 export { MockPersistence } from './mock-persistence';
 export { type ObjPersistence } from './obj-persistence';
 export { Persistence } from './persistence';
+export { type PersistenceCodec } from './persistence-codec';

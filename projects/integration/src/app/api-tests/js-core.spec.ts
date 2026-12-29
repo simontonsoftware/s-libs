@@ -25,6 +25,7 @@ import {
   MockPersistence,
   ObjPersistence,
   Persistence,
+  PersistenceCodec,
   PublicInterface,
   randomString,
   roundToMultipleOf,
@@ -97,6 +98,12 @@ describe('js-core', () => {
 
   it('has Persistence', () => {
     expect(Persistence).toBeDefined();
+  });
+
+  it('has PersistenceCodec', () => {
+    staticTest(() => {
+      expectTypeOf<PersistenceCodec<Date, string>>();
+    });
   });
 
   it('has PublicInterface', () => {

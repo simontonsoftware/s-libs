@@ -1,6 +1,7 @@
 import { staticTest } from '@s-libs/ng-jasmine';
 import {
   DetachedStore,
+  PersistenceCodec,
   PersistentStore,
   pushToArrayStore,
   RootStore,
@@ -15,6 +16,13 @@ import { expectTypeOf } from 'expect-type';
 describe('signal-store', () => {
   it('has DetachedStore', () => {
     expect(DetachedStore).toBeDefined();
+  });
+
+  it('has PersistenceCodec', () => {
+    staticTest(() => {
+      // eslint-disable-next-line @typescript-eslint/no-deprecated
+      expectTypeOf<PersistenceCodec<number, string>>();
+    });
   });
 
   it('has PersistentStore', () => {

@@ -2,22 +2,11 @@ import { effect } from '@angular/core';
 import {
   MigrationManager,
   Persistence,
+  PersistenceCodec,
   VersionedObject,
 } from '@s-libs/js-core';
 import { identity } from '@s-libs/micro-dash';
 import { RootStore } from '../root-store';
-
-export interface PersistenceCodec<State, Persisted> {
-  /**
-   * Convert from the format that is kept in the store to what is persisted.
-   */
-  encode: (state: State) => Persisted;
-
-  /**
-   * Convert from the format that is persisted to what is kept in the store.
-   */
-  decode: (persisted: Persisted) => State;
-}
 
 /**
  * A store that is automatically saved to and restored from local storage. This is suitable for small stores that can very quickly be (de)serialized to/from JSON without any noticeable delay.
