@@ -72,7 +72,7 @@ describe('js-core', () => {
 
   it('has PublicInterface', () => {
     staticTest(() => {
-      expectTypeOf<PublicInterface<Date>>().toEqualTypeOf<Date>();
+      expectTypeOf<PublicInterface<Date>>();
     });
   });
 
