@@ -8,3 +8,5 @@ export {
   InjectableSuperclass,
   mixInInjectableSuperclass,
 } from './lib/injectable-superclass';
+
+export { debounceWhileHandling } from './lib/debounce-while-handling';
