@@ -5,9 +5,14 @@ import {
   LazyLoader,
   mixInInjectableSuperclass,
   provideEagerLoading,
+  provideMockDefaultPersistenceBackend,
+  providePersistence,
   provideValueAccessor,
   WrappedControlSuperclass,
+  type PersistenceConfig,
 } from '@s-libs/ng-core';
+import { staticTest } from '@s-libs/ng-jasmine';
+import { expectTypeOf } from 'expect-type';
 
 describe('ng-core', () => {
   it('has FormComponentSuperclass', () => {
@@ -20,6 +25,12 @@ describe('ng-core', () => {
 
   it('has InjectableSuperclass', () => {
     expect(InjectableSuperclass).toBeDefined();
+  });
+
+  it('has PersistenceConfig', () => {
+    staticTest(() => {
+      expectTypeOf<PersistenceConfig<any, any>>();
+    });
   });
 
   it('has WrappedControlSuperclass', () => {
@@ -36,6 +47,14 @@ describe('ng-core', () => {
 
   it('has provideEagerLoading', () => {
     expect(provideEagerLoading).toBeDefined();
+  });
+
+  it('has provideMockDefaultPersistenceBackend', () => {
+    expect(provideMockDefaultPersistenceBackend).toBeDefined();
+  });
+
+  it('has providePersistence', () => {
+    expect(providePersistence).toBeDefined();
   });
 
   it('has provideValueAccessor', () => {

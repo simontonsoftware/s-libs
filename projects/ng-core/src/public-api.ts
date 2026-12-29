@@ -3,10 +3,11 @@
  */
 
 export * from './lib/forms';
-export * from './lib/lazy-loading';
 export {
   InjectableSuperclass,
   mixInInjectableSuperclass,
 } from './lib/injectable-superclass';
+export * from './lib/lazy-loading';
+export * from './lib/persistence';
 
 export { debounceWhileHandling } from './lib/debounce-while-handling';
