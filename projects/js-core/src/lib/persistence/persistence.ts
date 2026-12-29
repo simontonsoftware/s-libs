@@ -1,4 +1,5 @@
 import { isNil } from '@s-libs/micro-dash';
+import type { ObjPersistence } from './obj-persistence';
 
 /**
  * Get and put objects from/to local storage. They will be (de)serialized as JSON, so be sure that's OK for your objects.
@@ -17,7 +18,7 @@ import { isNil } from '@s-libs/micro-dash';
  *  persistence.get(); // returns { name: 'Robert' }
  * ```
  */
-export class Persistence<T> {
+export class Persistence<T> implements ObjPersistence<T> {
   /**
    * @param key The key in local storage at which to find the existing object (if any), and to save it.
    */

@@ -9,6 +9,7 @@ import {
   elapsedToString,
   Encoding,
   getCombinations,
+  IndexedDBPersistence,
   isDefined,
   isEqualAtDepth,
   isFalsy,
@@ -20,6 +21,8 @@ import {
   mapAsKeys,
   mapToObject,
   MigrationManager,
+  MockPersistence,
+  ObjPersistence,
   Persistence,
   PublicInterface,
   randomString,
@@ -65,12 +68,26 @@ describe('js-core', () => {
     expect(Encoding).toBeDefined();
   });
 
+  it('has IndexedDBPersistence', () => {
+    expect(IndexedDBPersistence).toBeDefined();
+  });
+
   it('has MagicalMap', () => {
     expect(MagicalMap).toBeDefined();
   });
 
+  it('has MockPersistence', () => {
+    expect(MockPersistence).toBeDefined();
+  });
+
   it('has MigrationManager', () => {
     expect(MigrationManager).toBeDefined();
+  });
+
+  it('has ObjPersistence', () => {
+    staticTest(() => {
+      expectTypeOf<ObjPersistence<Date>>();
+    });
   });
 
   it('has Persistence', () => {

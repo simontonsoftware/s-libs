@@ -1,3 +1,5 @@
+import { staticTest } from '@s-libs/ng-vitest';
+import type { ObjPersistence } from './obj-persistence';
 import { Persistence } from './persistence';
 
 describe('Persistence', () => {
@@ -38,6 +40,11 @@ describe('Persistence', () => {
     }).not.toThrow();
   });
 
+  it('implements ObjPersistence', () => {
+    staticTest(() => {
+      expectTypeOf<Persistence<Date>>().toExtend<ObjPersistence<Date>>();
+    });
+  });
 
   describe('.put() & .get()', () => {
     it('can work with primitives', () => {
