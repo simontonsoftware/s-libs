@@ -1,4 +1,4 @@
-import { staticTest } from '@s-libs/ng-jasmine';
+import { staticTest } from '@s-libs/ng-vitest';
 import { expectTypeOf } from 'expect-type';
 import { getCombinations } from './get-combinations';
 
@@ -38,6 +38,6 @@ describe('getCombinations()', () => {
   it('gracefully handles a fractional length', () => {
     expect(() => {
       getCombinations([1, 2, 3], 1.5);
-    }).toThrowError('`length` must be a whole number');
+    }).toThrow('`length` must be a whole number');
   });
 });
