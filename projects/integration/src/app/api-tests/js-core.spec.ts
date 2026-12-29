@@ -1,5 +1,6 @@
 import {
   assert,
+  Awaitable,
   Constructor,
   convertTime,
   createBuilder,
@@ -41,6 +42,12 @@ import { staticTest } from '@s-libs/ng-jasmine';
 import { expectTypeOf } from 'expect-type';
 
 describe('js-core', () => {
+  it('has Awaitable', () => {
+    staticTest(() => {
+      expectTypeOf<Awaitable<Date>>();
+    });
+  });
+
   it('has Constructor', () => {
     const constructor: Constructor<Date> = Date;
     expect(constructor).toBeDefined();

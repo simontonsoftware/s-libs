@@ -12,6 +12,7 @@ export * from './lib/sets';
 export * from './lib/time';
 
 export { assert } from './lib/assert';
+export type { Awaitable } from './lib/awaitable';
 export { getCombinations } from './lib/get-combinations';
 export { randomString } from './lib/random-string';
 export { roundToMultipleOf } from './lib/round-to-multiple-of';
