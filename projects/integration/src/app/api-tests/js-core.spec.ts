@@ -21,6 +21,7 @@ import {
   mapAsKeys,
   mapToObject,
   MigrationManager,
+  Migrations,
   MockPersistence,
   ObjPersistence,
   Persistence,
@@ -82,6 +83,10 @@ describe('js-core', () => {
 
   it('has MigrationManager', () => {
     expect(MigrationManager).toBeDefined();
+  });
+
+  it('has Migrations', () => {
+    expect(Migrations).toBeDefined();
   });
 
   it('has ObjPersistence', () => {
