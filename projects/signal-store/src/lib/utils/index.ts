@@ -1,6 +1,10 @@
 import type { PersistenceCodec as JsCorePersistenceCodec } from '@s-libs/js-core';
 
 export { PersistentStore } from './persistent-store';
+export {
+  providePersistentStore,
+  type PersistentStoreConfig,
+} from './provide-persistent-store';
 export { pushToArrayStore } from './push-to-array-store';
 // eslint-disable-next-line @typescript-eslint/no-deprecated
 export { spreadArrayStore, spreadArrayStoreNew } from './spread-array-store';

@@ -3,6 +3,8 @@ import {
   DetachedStore,
   PersistenceCodec,
   PersistentStore,
+  PersistentStoreConfig,
+  providePersistentStore,
   pushToArrayStore,
   RootStore,
   spreadArrayStore,
@@ -27,6 +29,16 @@ describe('signal-store', () => {
 
   it('has PersistentStore', () => {
     expect(PersistentStore).toBeDefined();
+  });
+
+  it('has PersistentStoreConfig', () => {
+    staticTest(() => {
+      expectTypeOf<PersistentStoreConfig<number>>().toBeObject();
+    });
+  });
+
+  it('has providePersistentStore()', () => {
+    expect(providePersistentStore).toBeDefined();
   });
 
   it('has RootStore', () => {
