@@ -73,6 +73,10 @@
         "type": "json"
       },
       {
+        "filename": "projects/agent-config/package.json",
+        "type": "json"
+      },
+      {
         "filename": "projects/app-state/package.json",
         "type": "json"
       },

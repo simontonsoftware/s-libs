@@ -16,3 +16,4 @@ This is a collection of libraries from Simonton Software, written in TypeScript 
 - [`ng-vitest`](https://github.com/simontonsoftware/s-libs/tree/master/projects/ng-vitest): Miscellaneous utilities for Angular tests that use the Vitest test runner
 - [`ng-jasmine`](https://github.com/simontonsoftware/s-libs/tree/master/projects/ng-jasmine): Miscellaneous utilities for Angular tests that use the Karma test runner (which also uses Jasmine)
 - [`eslint-config-ng`](https://github.com/simontonsoftware/s-libs/tree/master/projects/eslint-config-ng): Recommended default config for ESLint in an Angular project.
+- [`agent-config`](https://github.com/simontonsoftware/s-libs/tree/master/projects/agent-config): Reusable rules and skills for AI coding agents

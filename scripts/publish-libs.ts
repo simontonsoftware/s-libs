@@ -1,6 +1,8 @@
+import { cpSync, rmSync } from 'fs';
 import { join } from 'path';
-import { copyEslintConfig } from './copy-eslint-config.ts';
-import { getInput, libraries, runCommand } from './shared.ts';
+import { getInput, libraries, runCommand, staticLibraries } from './shared.ts';
+
+run();
 
 async function run(): Promise<void> {
   try {
@@ -9,7 +11,7 @@ async function run(): Promise<void> {
     runCommand('npm login');
   }
 
-  copyEslintConfig();
+  copyStaticLibs();
 
   const otp = await getInput('Enter OTP: ');
   const extraArgs = process.argv.slice(2).join(' ');
@@ -19,4 +21,10 @@ async function run(): Promise<void> {
   }
 }
 
-run();
+function copyStaticLibs(): void {
+  for (const project of staticLibraries) {
+    const targetFolder = join('dist', project);
+    rmSync(targetFolder, { force: true, recursive: true });
+    cpSync(join('projects', project), targetFolder, { recursive: true });
+  }
+}

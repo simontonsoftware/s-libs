@@ -16,7 +16,9 @@ export const buildableLibraries = [
   'ng-vitest',
 ];
 
-export const libraries = [...buildableLibraries, 'eslint-config-ng'];
+export const staticLibraries = ['eslint-config-ng', 'agent-config'];
+
+export const libraries = [...buildableLibraries, ...staticLibraries];
 
 export function runCommand(command: string): void {
   console.log('Running command:', command);
