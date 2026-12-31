@@ -45,3 +45,4 @@ Thumbs.db
 
 # Additions
 copilot.data.migration.*.xml
+/debug.log

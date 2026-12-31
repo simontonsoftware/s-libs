@@ -12,7 +12,7 @@
 
 - TypeDoc builds each library separately: use `{@linkcode Symbol}` for intra-library references and plain backticks (`` `Symbol` ``) for cross-library references.
 - Omit `@param` tags unless a parameter's behavior is non-obvious.
-- Include a code example on public APIs and verify it in a test (e.g., `it('works for the example in the docs', ...)`).
+- Include a code example on public APIs, verify it in a test (e.g., `it('works for the example in the docs', ...)`), mark the exact example lines with comments, and keep it in sync when editing those tests.
 
 ## Testing & Verification
 
