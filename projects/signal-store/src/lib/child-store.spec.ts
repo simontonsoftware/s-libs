@@ -12,7 +12,7 @@ describe('ChildStore', () => {
     it('throws with a useful message when used to modify missing state', () => {
       expect(() => {
         store('optional').nonNull('state').state = 2;
-      }).toThrowError('cannot modify when parent state is missing');
+      }).toThrow('cannot modify when parent state is missing');
     });
   });
 

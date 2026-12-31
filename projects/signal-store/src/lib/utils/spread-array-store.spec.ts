@@ -1,6 +1,6 @@
 import { Component, computed, effect, input, Signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { ComponentContext, staticTest } from '@s-libs/ng-jasmine';
+import { ComponentContext, staticTest } from '@s-libs/ng-vitest';
 import { expectTypeOf } from 'expect-type';
 import { DetachedStore } from '../detached-store';
 import { RootStore } from '../root-store';
@@ -171,8 +171,8 @@ describe('spreadArrayStoreNew()', () => {
       // ^^^^ documentation above
 
       const ctx = new ComponentContext(HeroListComponent);
-      ctx.assignInputs({ heroesStore: new RootStore([{ name: 'Alice' }]) });
-      ctx.run(() => {
+      await ctx.assignInputs({ heroesStore: new RootStore([{ name: 'Alice' }]) });
+      await ctx.run(() => {
         expect(ctx.fixture.nativeElement.textContent.trim()).toBe('Alice');
       });
     });

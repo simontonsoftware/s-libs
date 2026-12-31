@@ -1,4 +1,4 @@
-import { fakeAsync, TestBed, tick } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import {
   MigrationManager,
   PersistenceCodec,
@@ -105,42 +105,55 @@ describe('PersistentStore', () => {
       });
     });
 
-    it('is working for the codec example', fakeAsync(() => {
-      TestBed.runInInjectionContext(() => {
-        class MyState implements VersionedObject {
-          _version = 1;
-          sessionStart = Date.now();
-        }
+    it('is working for the codec example', () => {
+      vi.useFakeTimers();
+      try {
+        TestBed.runInInjectionContext(() => {
+          // vvvv example 3 below
 
-        type Persisted = Omit<MyState, 'sessionStart'>;
-
-        class MyCodec implements PersistenceCodec<MyState, Persisted> {
-          encode(left: MyState): Persisted {
-            return omit(left, 'sessionStart');
+          class MyState implements VersionedObject {
+            _version = 1;
+            sessionStart = Date.now();
           }
 
-          decode(right: Persisted): MyState {
-            return { ...right, sessionStart: Date.now() };
+          type Persisted = Omit<MyState, 'sessionStart'>;
+
+          class MyCodec implements PersistenceCodec<MyState, Persisted> {
+            encode(left: MyState): Persisted {
+              return omit(left, 'sessionStart');
+            }
+
+            decode(right: Persisted): MyState {
+              return { ...right, sessionStart: Date.now() };
+            }
           }
-        }
 
-        class MyStore extends PersistentStore<MyState, Persisted> {
-          constructor() {
-            super('myPersistenceKey', new MyState(), { codec: new MyCodec() });
+          class MyStore extends PersistentStore<MyState, Persisted> {
+            constructor() {
+              super('myPersistenceKey', new MyState(), {
+                codec: new MyCodec(),
+              });
+            }
           }
-        }
 
-        const session1Start = Date.now();
-        let store = new MyStore();
-        expect(store('sessionStart').state).toBe(session1Start);
-        expect(localStorage.getItem('myPersistenceKey')).toBe('{"_version":1}');
+          const session1Start = Date.now();
+          let store = new MyStore();
+          expect(store('sessionStart').state).toBe(session1Start);
+          expect(localStorage.getItem('myPersistenceKey')).toBe(
+            '{"_version":1}',
+          );
 
-        // the user leaves the page and comes back later...
+          // the user leaves the page and comes back later...
 
-        tick(300_000); // 5 minutes pass
-        store = new MyStore();
-        expect(store('sessionStart').state).toBe(session1Start + 300_000);
-      });
-    }));
+          vi.advanceTimersByTime(300_000); // 5 minutes pass
+          store = new MyStore();
+          expect(store('sessionStart').state).toBe(session1Start + 300_000);
+
+          // ^^^^ example 3 above
+        });
+      } finally {
+        vi.useRealTimers();
+      }
+    });
   });
 });

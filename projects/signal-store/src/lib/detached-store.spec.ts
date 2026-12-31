@@ -53,7 +53,7 @@ describe('DetachedStore', () => {
       const child = store('optional');
       expect(() => {
         child('state').nonNull.state = 2;
-      }).toThrowError('cannot modify when parent state is missing');
+      }).toThrow('cannot modify when parent state is missing');
     });
   });
 });

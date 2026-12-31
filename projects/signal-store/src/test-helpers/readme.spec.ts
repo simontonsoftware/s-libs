@@ -4,11 +4,11 @@ import {
   inject,
   Injectable,
 } from '@angular/core';
-import { ComponentContext } from '@s-libs/ng-jasmine';
+import { ComponentContext } from '@s-libs/ng-vitest';
 import { RootStore } from '../lib/root-store';
 
 describe('Readme code', () => {
-  it('works for counter app', () => {
+  it('works for counter app', async () => {
     // app-state.ts
     class AppState {
       counter = 0;
@@ -42,23 +42,23 @@ describe('Readme code', () => {
     // ^^ example is above here
 
     const ctx = new ComponentContext(MyAppComponent);
-    ctx.run(async () => {
-      expectCount(0);
+    await ctx.run(async () => {
+      await expectCount(0);
 
       const buttons = ctx.fixture.nativeElement.querySelectorAll('button');
       buttons[0].click();
-      expectCount(1);
+      await expectCount(1);
 
       buttons[1].click();
       buttons[1].click();
-      expectCount(-1);
+      await expectCount(-1);
 
       buttons[2].click();
-      expectCount(0);
+      await expectCount(0);
     });
 
-    function expectCount(count: number): void {
-      ctx.tick();
+    async function expectCount(count: number): Promise<void> {
+      await ctx.tick();
       expect(ctx.fixture.nativeElement.textContent).toContain(
         `Current Count: ${count}`,
       );

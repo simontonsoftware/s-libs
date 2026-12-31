@@ -1,7 +1,7 @@
 import { effect, inject, Injectable, untracked } from '@angular/core';
-import { fakeAsync, TestBed, tick } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { isEqual } from '@s-libs/micro-dash';
-import { expectSingleCallAndReset } from '@s-libs/ng-jasmine';
+import { expectSingleCallAndReset } from '@s-libs/ng-vitest';
 import { RootStore } from '../root-store';
 import { Store } from '../store';
 import { UndoManagerSuperclass, UndoOrRedo } from './undo-manager-superclass';
@@ -204,7 +204,7 @@ describe('UndoManagerSuperclass', () => {
     });
 
     it('tracks the current undo state', () => {
-      const next = jasmine.createSpy();
+      const next = vi.fn();
 
       TestBed.runInInjectionContext(() => {
         effect(() => {
@@ -342,39 +342,49 @@ describe('UndoManagerSuperclass', () => {
       expectStack(0, 2, 3, 4, 6);
     });
 
-    it('can reset collected changes after a timeout', fakeAsync(() => {
-      undoManager.collectKey = 'k';
-      undoManager.collectDebounce = 1000;
+    it('can reset collected changes after a timeout', () => {
+      vi.useFakeTimers();
+      try {
+        undoManager.collectKey = 'k';
+        undoManager.collectDebounce = 1000;
 
-      setCounter(1);
-      tick(999);
-      setCounter(2);
-      tick(1000);
-      setCounter(3);
-      tick(999);
-      setCounter(4);
-      tick(1000);
-      setCounter(5);
-      tick();
+        setCounter(1);
+        vi.advanceTimersByTime(999);
+        setCounter(2);
+        vi.advanceTimersByTime(1000);
+        setCounter(3);
+        vi.advanceTimersByTime(999);
+        setCounter(4);
+        vi.advanceTimersByTime(1000);
+        setCounter(5);
+        vi.advanceTimersByTime(0);
 
-      expectStack(0, 2, 4, 5);
+        expectStack(0, 2, 4, 5);
 
-      tick(1000);
-    }));
+        vi.advanceTimersByTime(1000);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
 
-    it('can cancel a debounce', fakeAsync(() => {
-      undoManager.collectKey = 'k';
-      undoManager.collectDebounce = 1000;
+    it('can cancel a debounce', () => {
+      vi.useFakeTimers();
+      try {
+        undoManager.collectKey = 'k';
+        undoManager.collectDebounce = 1000;
 
-      setCounter(1);
-      tick(999);
-      undoManager.collectDebounce = undefined;
-      setCounter(2);
-      tick(1000);
-      setCounter(3);
+        setCounter(1);
+        vi.advanceTimersByTime(999);
+        undoManager.collectDebounce = undefined;
+        setCounter(2);
+        vi.advanceTimersByTime(1000);
+        setCounter(3);
 
-      expectStack(0, 3);
-    }));
+        expectStack(0, 3);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
 
     it('can drop collected changes when they equate to no change', () => {
       undoManager.collectKey = 'k';
@@ -413,13 +423,13 @@ describe('UndoManagerSuperclass', () => {
     it('throws an error if at the beginning of the stack', () => {
       expect(() => {
         undoManager.undo();
-      }).toThrowError('Cannot undo');
+      }).toThrow('Cannot undo');
 
       setCounter(1);
       undoManager.undo();
       expect(() => {
         undoManager.undo();
-      }).toThrowError('Cannot undo');
+      }).toThrow('Cannot undo');
 
       undoManager.redo();
       setCounter(2);
@@ -427,7 +437,7 @@ describe('UndoManagerSuperclass', () => {
       undoManager.undo();
       expect(() => {
         undoManager.undo();
-      }).toThrowError('Cannot undo');
+      }).toThrow('Cannot undo');
     });
 
     it('resets collected changes', () => {
@@ -464,18 +474,18 @@ describe('UndoManagerSuperclass', () => {
     it('throws an error if at the end of the stack', () => {
       expect(() => {
         undoManager.redo();
-      }).toThrowError('Cannot redo');
+      }).toThrow('Cannot redo');
 
       setCounter(1);
       expect(() => {
         undoManager.redo();
-      }).toThrowError('Cannot redo');
+      }).toThrow('Cannot redo');
 
       undoManager.undo();
       undoManager.redo();
       expect(() => {
         undoManager.redo();
-      }).toThrowError('Cannot redo');
+      }).toThrow('Cannot redo');
 
       setCounter(2);
       undoManager.undo();
@@ -484,7 +494,7 @@ describe('UndoManagerSuperclass', () => {
       undoManager.redo();
       expect(() => {
         undoManager.redo();
-      }).toThrowError('Cannot redo');
+      }).toThrow('Cannot redo');
     });
   });
 
@@ -526,13 +536,13 @@ describe('UndoManagerSuperclass', () => {
     it('throws an error if at the beginning of the stack', () => {
       expect(() => {
         undoManager.dropCurrentUndoState();
-      }).toThrowError('Nothing to drop');
+      }).toThrow('Nothing to drop');
 
       setCounter(1);
       undoManager.dropCurrentUndoState();
       expect(() => {
         undoManager.dropCurrentUndoState();
-      }).toThrowError('Nothing to drop');
+      }).toThrow('Nothing to drop');
 
       setCounter(2);
       setCounter(3);
@@ -540,7 +550,7 @@ describe('UndoManagerSuperclass', () => {
       undoManager.dropCurrentUndoState();
       expect(() => {
         undoManager.dropCurrentUndoState();
-      }).toThrowError('Nothing to drop');
+      }).toThrow('Nothing to drop');
     });
 
     it('resets collected changes', () => {
@@ -574,11 +584,11 @@ describe('UndoManagerSuperclass', () => {
     });
 
     it('is not used if nothing is yet in the stack', () => {
-      const spy = jasmine.createSpy().and.returnValue(true);
+      const spy = vi.fn().mockReturnValue(true);
       undoManager.shouldPush = spy;
       setCounter(1);
       expect(spy).toHaveBeenCalled();
-      spy.calls.reset();
+      spy.mockClear();
 
       undoManager.reset();
       expect(spy).not.toHaveBeenCalled();

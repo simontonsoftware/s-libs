@@ -1,4 +1,4 @@
-import { staticTest } from '@s-libs/ng-jasmine';
+import { staticTest } from '@s-libs/ng-vitest';
 import { InnerState, TestState } from '../test-helpers/test-state';
 import { RootStore } from './root-store';
 

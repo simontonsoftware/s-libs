@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { cloneDeep, identity, pick } from '@s-libs/micro-dash';
-import { ComponentContext, staticTest } from '@s-libs/ng-jasmine';
+import { ComponentContext, staticTest } from '@s-libs/ng-vitest';
 import { expectTypeOf } from 'expect-type';
 import { InnerState, TestState } from '../test-helpers/test-state';
 import { RootStore } from './root-store';
@@ -29,7 +29,7 @@ describe('AbstractStore', () => {
       expect(store('nested')('state').state).toBe(1);
     });
 
-    it('integrates with change detection & such', () => {
+    it('integrates with change detection & such', async () => {
       @Component({
         selector: 'sl-inner',
         standalone: true,
@@ -48,10 +48,10 @@ describe('AbstractStore', () => {
       class TestComponent {}
 
       const ctx = new ComponentContext(TestComponent);
-      ctx.run(async () => {
+      await ctx.run(async () => {
         expect(ctx.fixture.nativeElement.textContent).toBe('0');
         store('counter').state = 1;
-        ctx.tick();
+        await ctx.tick();
         expect(ctx.fixture.nativeElement.textContent).toBe('1');
       });
     });
@@ -92,7 +92,7 @@ describe('AbstractStore', () => {
     it('throws with a useful message when the state is missing', () => {
       expect(() => {
         store('optional').nonNull.assign({ state: 3 });
-      }).toThrowError('cannot assign to undefined state');
+      }).toThrow('cannot assign to undefined state');
     });
   });
 
@@ -141,7 +141,7 @@ describe('AbstractStore', () => {
         store('optional')
           .nonNull('state')
           .update(() => 3);
-      }).toThrowError('cannot modify when parent state is missing');
+      }).toThrow('cannot modify when parent state is missing');
     });
 
     it('does nothing when setting to the same value', () => {

@@ -99,7 +99,7 @@ import { RootStore } from '../root-store';
  *
  * // the user leaves the page and comes back later...
  *
- * tick(300_000); // 5 minutes pass
+ * vi.advanceTimersByTime(300_000); // 5 minutes pass
  * store = new MyStore();
  * expect(store('sessionStart').state).toBe(session1Start + 300_000);
  * ```
