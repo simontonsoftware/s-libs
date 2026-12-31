@@ -7,6 +7,7 @@
 - Keep public APIs minimal for the common case while still providing escape hatches for advanced use.
 - Prefer `provide*()` functions over exposing raw `InjectionToken`s for test overrides.
 - Avoid unnecessary proxy or wrapper classes when Angular DI can inject a class token directly (e.g., `useFactory` + `useExisting`).
+- Use inline object types for small option bags; when a config/options object warrants a named interface or type that appears in a public signature, export it from the library's public API.
 
 ## Public-Facing Documentation (TSDoc)
 
