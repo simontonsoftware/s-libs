@@ -1,17 +1,17 @@
 # Cutting a pre-release
 
-1. `git-publish prerelease`
+1. `npm run git-publish -- --prerelease next`
 2. Inspect `CHANGELOG.md`
-3. `build-libs`
-4. `npm-publish prerelease`
-5. Push to GitHub
+3. `npm run build-libs`
+4. `npm run npm-publish -- --tag next`
+5. `git push --follow-tags origin master`
 
 # Cutting a release
 
-1. `micro-dash sizes`
-2. `docs`
-3. `git-publish`
+1. `npm run calc-micro-dash-sizes`
+2. `npm run docs`
+3. `npm run git-publish`
 4. Inspect `CHANGELOG.md`
-5. `build-libs`
-6. `npm-publish`
-7. Push to GitHub
+5. `npm run build-libs`
+6. `npm run npm-publish`
+7. `git push --follow-tags origin master`
