@@ -166,7 +166,9 @@ describe('spreadArrayStoreSignal()', () => {
       // ^^^^ documentation above
 
       const ctx = new ComponentContext(HeroListComponent);
-      await ctx.assignInputs({ heroesStore: new RootStore([{ name: 'Alice' }]) });
+      await ctx.assignInputs({
+        heroesStore: new RootStore([{ name: 'Alice' }]),
+      });
       await ctx.run(() => {
         expect(ctx.fixture.nativeElement.textContent.trim()).toBe('Alice');
       });

@@ -1,9 +1,5 @@
 import { ApplicationConfig } from '@angular/core';
-import {
-  Migrations,
-  MockPersistence,
-  VersionedObject,
-} from '@s-libs/js-core';
+import { Migrations, MockPersistence, VersionedObject } from '@s-libs/js-core';
 import { noop } from '@s-libs/micro-dash';
 import { provideMockDefaultPersistenceBackend } from '@s-libs/ng-core';
 import { AngularContext, staticTest } from '@s-libs/ng-vitest';
@@ -111,7 +107,9 @@ describe('providePersistentStore()', () => {
           type: CounterStore,
           freshState: new CounterState(),
           onLoadError: (_err, persistedState) => {
-            expectTypeOf(persistedState).toEqualTypeOf<CounterState | undefined>();
+            expectTypeOf(persistedState).toEqualTypeOf<
+              CounterState | undefined
+            >();
             return new CounterState();
           },
         });
