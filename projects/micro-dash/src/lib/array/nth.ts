@@ -7,7 +7,7 @@ import { Nil } from '../interfaces';
  * - does not handle a fractional value for `index`
  *
  * Contribution to minified bundle size, when it is the only function imported:
- * - Lodash: 1,923 bytes
+ * - Lodash: 1,927 bytes
  * - Micro-dash: 94 bytes
  */
 

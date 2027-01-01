@@ -10,7 +10,7 @@
  * - does not make any guarantees about the value of `this` in `func`
  *
  * Contribution to minified bundle size, when it is the only function imported:
- * - Lodash: 2,661 bytes
+ * - Lodash: 2,664 bytes
  * - Micro-dash: 374 bytes
  */
 export function throttle<T extends (...args: any[]) => any>(

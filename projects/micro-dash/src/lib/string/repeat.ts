@@ -5,7 +5,7 @@
  * - does not work as an iteratee for functions like `map`
  *
  * Contribution to minified bundle size, when it is the only function imported:
- * - Lodash: 2,937 bytes
+ * - Lodash: 2,941 bytes
  * - Micro-dash: 94 bytes
  */
 export function repeat(string: string, n: number): string {

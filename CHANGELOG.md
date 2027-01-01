@@ -2,6 +2,29 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [22.0.0](https://github.com/simontonsoftware/s-libs/compare/v22.0.0-next.2...v22.0.0) (2027-01-01)
+
+### Features
+
+- **agent-config:** add code-review skill ([187ee96](https://github.com/simontonsoftware/s-libs/commit/187ee967f3cac77502b259b0539f7345705834ef))
+- **agent-config:** add migrate-to-vitest skill ([bf7d6ee](https://github.com/simontonsoftware/s-libs/commit/bf7d6eead6b874858778bffacb7c7d0c8c057b4f))
+- **agent-config:** add rules for preferences ([c4b96d1](https://github.com/simontonsoftware/s-libs/commit/c4b96d1e1d40965ee3898963a9879e49f2ae4d66))
+- **agent-config:** add rules for standards ([8b1e80b](https://github.com/simontonsoftware/s-libs/commit/8b1e80b55a2dcfe566c5ffcbf3b1859f264fcfaa))
+- **agent-config:** add writing-skills skill ([22a2633](https://github.com/simontonsoftware/s-libs/commit/22a26337f9842d335061b8b0b941f2008dceae63))
+- **agent-config:** Introducing @s-libs/agent-config, reusable rules and skills for AI coding agents! ([970dac8](https://github.com/simontonsoftware/s-libs/commit/970dac8365d7e372e325292cd46d4a6bb63f9124))
+- **js-core:** add `Awaitable` type ([4874049](https://github.com/simontonsoftware/s-libs/commit/48740498077aeaaa48e25654e8dd44ff3ef8f464))
+- **js-core:** add `Migrations` ([7b3e042](https://github.com/simontonsoftware/s-libs/commit/7b3e04223ef8f7fac51f3845d215bd78d864930a))
+- **js-core:** add `ObjPersistence`, `IndexedDBPersistence`, and `MockPersistence` ([5e7b10a](https://github.com/simontonsoftware/s-libs/commit/5e7b10a2f3b661f9f292fee69b407cad24510360))
+- **js-core:** add `PersistenceCodec` and deprecate copies in `app-state` and `signal-store` ([5307be9](https://github.com/simontonsoftware/s-libs/commit/5307be92953a58544f9c122a9487fe06c3aa372e))
+- **ng-core:** add `debounceWhileHandling()` ([a061e8d](https://github.com/simontonsoftware/s-libs/commit/a061e8daba72e6f55ba7e85f92de6d30f280d754))
+- **ng-core:** add `providePersistence()` and `provideMockDefaultPersistenceBackend()` ([4b82799](https://github.com/simontonsoftware/s-libs/commit/4b827992c74f9bd07b65b59d61f401268210f342))
+- **ng-vitest:** add `expectCallsAndReset()` ([2012216](https://github.com/simontonsoftware/s-libs/commit/20122164189a6a706513c0c228e531fb0a706f6b))
+- **signal-store:** add `providePersistentStore()` ([78238c3](https://github.com/simontonsoftware/s-libs/commit/78238c3ccb16441112030372f8a98b154ae55d55))
+
+### Bug Fixes
+
+- **eslint-config-ng:** remove deleted `@typescript-eslint/ban-types` rule ([5f871b2](https://github.com/simontonsoftware/s-libs/commit/5f871b252c8e9c29f17304e5cfc0ba93473268ed))
+
 ## [22.0.0-next.2](https://github.com/simontonsoftware/s-libs/compare/v22.0.0-next.1...v22.0.0-next.2) (2026-07-03)
 
 ### Features

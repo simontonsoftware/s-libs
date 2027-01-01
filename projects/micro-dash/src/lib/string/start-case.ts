@@ -8,7 +8,7 @@ import { words } from './words';
  * - requires `string` to be a string
  *
  * Contribution to minified bundle size, when it is the only function imported:
- * - Lodash: 6,730 bytes
+ * - Lodash: 6,733 bytes
  * - Micro-dash: 321 bytes
  */
 export function startCase(string: string): string {

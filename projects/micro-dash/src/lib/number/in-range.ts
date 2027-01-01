@@ -6,7 +6,7 @@
  * - does not coerce falsey bounds to `0`
  *
  * Contribution to minified bundle size, when it is the only function imported:
- * - Lodash: 1,736 bytes
+ * - Lodash: 1,740 bytes
  * - Micro-dash: 116 bytes
  */
 export function inRange(number: number, start: number, end: number): boolean {

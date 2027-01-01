@@ -10,7 +10,7 @@ import { flatten } from './flatten';
  * - does not support deep paths
  *
  * Contribution to minified bundle size, when it is the only function imported:
- * - Lodash: 8,998 bytes
+ * - Lodash: 9,219 bytes
  * - Micro-dash: 280 bytes
  */
 export function pullAt(

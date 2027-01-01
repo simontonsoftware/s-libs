@@ -5,7 +5,7 @@
  * - does not accept a `pattern` argument
  *
  * Contribution to minified bundle size, when it is the only function imported:
- * - Lodash: 2,760 bytes
+ * - Lodash: 2,764 bytes
  * - Micro-dash: 215 bytes
  */
 export function words(string: string): string[] {

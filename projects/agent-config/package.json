@@ -1,6 +1,6 @@
 {
   "name": "@s-libs/agent-config",
-  "version": "22.0.0-next.2",
+  "version": "22.0.0",
   "author": "Simonton Software",
   "license": "MIT",
   "homepage": "https://github.com/simontonsoftware/s-libs/tree/master/projects/agent-config",
@@ -9,8 +9,5 @@
     "url": "https://github.com/simontonsoftware/s-libs.git",
     "directory": "projects/agent-config"
   },
-  "files": [
-    "standards",
-    "preferences"
-  ]
+  "files": ["standards", "preferences"]
 }

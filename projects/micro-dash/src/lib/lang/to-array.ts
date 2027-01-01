@@ -5,7 +5,7 @@ import { valuesOfNonArray } from '../object/values';
  * Converts `value` to an array.
  *
  * Contribution to minified bundle size, when it is the only function imported:
- * - Lodash: 7,028 bytes
+ * - Lodash: 7,040 bytes
  * - Micro-dash: 206 bytes
  */
 

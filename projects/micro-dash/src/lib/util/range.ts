@@ -10,7 +10,7 @@ import { times } from './times';
  * - does not work as an iteratee for functions like `map`
  *
  * Contribution to minified bundle size, when it is the only function imported:
- * - Lodash: 2,565 bytes
+ * - Lodash: 2,568 bytes
  * - Micro-dash: 209 bytes
  */
 

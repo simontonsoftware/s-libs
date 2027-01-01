@@ -11,7 +11,7 @@
  * - may return `NaN` with large `precision` values
  *
  * Contribution to minified bundle size, when it is the only function imported:
- * - Lodash: 2,270 bytes
+ * - Lodash: 2,273 bytes
  * - Micro-dash: 89 bytes
  */
 export function round(number: number, precision = 0): number {

@@ -8,7 +8,7 @@ import { words } from './words';
  * - requires `string` to be a string
  *
  * Contribution to minified bundle size, when it is the only function imported:
- * - Lodash: 6,803 bytes
+ * - Lodash: 6,806 bytes
  * - Micro-dash: 388 bytes
  */
 export function camelCase(string: string): string {

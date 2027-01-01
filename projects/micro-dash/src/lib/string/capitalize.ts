@@ -7,7 +7,7 @@ import { upperFirst } from './upper-first';
  * - requires `string` to be a string
  *
  * Contribution to minified bundle size, when it is the only function imported:
- * - Lodash: 2,444 bytes
+ * - Lodash: 2,447 bytes
  * - Micro-dash: 117 bytes
  */
 export function capitalize(string: string): string {
