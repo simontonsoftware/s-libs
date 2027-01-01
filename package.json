@@ -15,7 +15,7 @@
     "docs": "node scripts/docs-libs.ts",
     "git-publish": "git add . && standard-version --commit-all",
     "npm-publish": "node scripts/publish-libs.ts",
-    "calc-micro-dash-sizes": "cd projects/micro-dash-sizes && tsx calc-sizes"
+    "calc-micro-dash-sizes": "node projects/micro-dash-sizes/calc-sizes.ts"
   },
   "packageManager": "npm@11.16.0",
   "dependencies": {
@@ -60,7 +60,6 @@
     "sassdoc": "^2.7.4",
     "source-map-explorer": "^2.5.3",
     "standard-version": "^9.5.0",
-    "tsx": "^4.22.4",
     "typedoc": "^0.28.19",
     "typescript": "~6.0.2",
     "typescript-eslint": "8.60.1",

@@ -4,7 +4,7 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "outDir": "../../out-tsc/app",
-    "types": [],
+    "types": ["node"],
 
     // Special just for micro-dash library functions, to reduce bundle size
     "noImplicitReturns": false

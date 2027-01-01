@@ -6,10 +6,9 @@ import * as path from 'path';
 import * as readline from 'readline';
 import { explore } from 'source-map-explorer';
 import type { ExploreResult } from 'source-map-explorer/lib/types';
-import { forEach } from '../micro-dash/src/public-api';
 
-const rootDir = path.join(__dirname, '..', '..');
-const mainDir = path.join(__dirname, 'src');
+const rootDir = path.join(import.meta.dirname, '..', '..');
+const mainDir = path.join(import.meta.dirname, 'src');
 const appDir = path.join(mainDir, 'app');
 const bundleDir = path.join(rootDir, 'dist', 'micro-dash-sizes', 'browser');
 const sourceDir = path.join(rootDir, 'projects', 'micro-dash', 'src', 'lib');
@@ -111,13 +110,13 @@ async function inspect(): Promise<string | undefined> {
 
   let lodash = 0;
   let microdash = 0;
-  forEach(res.bundles[0].files, ({ size }, sourceFile) => {
+  for (const [sourceFile, { size }] of Object.entries(res.bundles[0].files)) {
     if (sourceFile.includes('lodash')) {
       lodash += size;
     } else if (sourceFile.includes('micro-dash')) {
       microdash += size;
     }
-  });
+  }
   let summary: string | undefined;
   if (lodash > 0) {
     summary = ` * - Lodash: ${lodash.toLocaleString()} bytes`;
