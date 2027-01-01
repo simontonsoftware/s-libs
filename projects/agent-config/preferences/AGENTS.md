@@ -22,4 +22,4 @@
 
 ## Testing
 
-- Order specs consistently: behavioral tests first (general/happy-path tests, then per-method or per-option `describe` blocks in source order), followed by documentation-example tests, with static typing tests (`describe('typing', ...)` / `it('has fancy typing', ...)`) last.
+- Order specs consistently within each `describe` block: behavioral tests first (general/happy-path tests, then per-method or per-option `describe` blocks in source order), followed by its documentation-example tests, with static typing tests (`describe('typing', ...)` / `it('has fancy typing', ...)`) last.
