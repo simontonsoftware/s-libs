@@ -12,8 +12,12 @@
 
 ## Interactive Dev Loop
 
-- During edits, skip test suites, linters, and full builds unless asked; stick to fast checks (like `tsc --noEmit`), and stop running a check between edits if it takes more than a few seconds.
-- Before committing, run the relevant linters, builds, and test suites for affected projects.
+1. Edit and run only fast checks (e.g., `tsc --noEmit`); drop any check taking more than a second.
+2. Hand off for user review (do not commit yet).
+3. Once asked to commit, run the relevant linters, builds, and test suites for affected projects, then commit.
+
+## Shell Commands
+
 - Avoid unnecessary command-approval prompts: keep shell commands simple and unchained (no `&&`, `;`, or `$(...)`) so prefix-based "always allow" rules match.
 
 ## Testing
