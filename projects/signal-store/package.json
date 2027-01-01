@@ -6,7 +6,7 @@
   "homepage": "https://github.com/simontonsoftware/s-libs/tree/master/projects/signal-store",
   "repository": {
     "type": "git",
-    "url": "https://github.com/simontonsoftware/s-libs.git",
+    "url": "git+https://github.com/simontonsoftware/s-libs.git",
     "directory": "projects/signal-store"
   },
   "peerDependencies": {
@@ -16,6 +16,8 @@
     "@s-libs/micro-dash": "^22.0.0",
     "@s-libs/ng-core": "^22.0.0"
   },
-  "dependencies": { "tslib": "^2.3.0" },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
   "sideEffects": false
 }

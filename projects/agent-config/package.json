@@ -6,8 +6,11 @@
   "homepage": "https://github.com/simontonsoftware/s-libs/tree/master/projects/agent-config",
   "repository": {
     "type": "git",
-    "url": "https://github.com/simontonsoftware/s-libs.git",
+    "url": "git+https://github.com/simontonsoftware/s-libs.git",
     "directory": "projects/agent-config"
   },
-  "files": ["standards", "preferences"]
+  "files": [
+    "standards",
+    "preferences"
+  ]
 }

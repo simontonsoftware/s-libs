@@ -6,7 +6,7 @@
   "homepage": "https://github.com/simontonsoftware/s-libs/tree/master/projects/ng-jasmine",
   "repository": {
     "type": "git",
-    "url": "https://github.com/simontonsoftware/s-libs.git",
+    "url": "git+https://github.com/simontonsoftware/s-libs.git",
     "directory": "projects/ng-jasmine"
   },
   "peerDependencies": {
@@ -18,6 +18,8 @@
     "@s-libs/ng-dev": "^22.0.0",
     "jasmine-core": "^6.2.0"
   },
-  "dependencies": { "tslib": "^2.3.0" },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
   "sideEffects": false
 }
