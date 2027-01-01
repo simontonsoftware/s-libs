@@ -8,7 +8,7 @@
 
 # Cutting a release
 
-1. `npm run calc-micro-dash-sizes`
+1. `npm run calc-micro-dash-sizes -- all`
 2. `npm run docs`
 3. `npm run git-publish`
 4. Inspect `CHANGELOG.md`

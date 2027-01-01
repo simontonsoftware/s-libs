@@ -1,7 +1,16 @@
+/**
+ * Calculates bundle sizes for micro-dash functions and updates their doc comments.
+ *
+ * Usage: `npm run calc-micro-dash-sizes [-- <base> [-l <m|l|ml>]]`
+ * - `<base>`: filename base (e.g. `map-values`), or `all` for all
+ * - `-l, --lib`: `m` for micro-dash, `l` for lodash, `ml` for both (default: `ml`)
+ * - Run with no arguments for interactive mode.
+ */
 import { execSync } from 'child_process';
 import * as fs from 'fs';
 import { writeFileSync } from 'fs';
 import { glob } from 'glob';
+import { parseArgs } from 'node:util';
 import * as path from 'path';
 import * as readline from 'readline';
 import { explore } from 'source-map-explorer';
@@ -17,40 +26,48 @@ const sourceDir = path.join(rootDir, 'projects', 'micro-dash', 'src', 'lib');
 run();
 
 async function run(): Promise<void> {
+  const { values, positionals } = parseArgs({
+    allowPositionals: true,
+    options: {
+      lib: { type: 'string', short: 'l' },
+    },
+  });
+
+  if (positionals.length > 0 || values.lib !== undefined) {
+    await runOnce(positionals[0] ?? 'all', values.lib ?? 'ml');
+    return;
+  }
+
   // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
   while (true) {
-    const base = await getFileBaseInput();
-    const library = await getLibraryInput();
-    if (library !== 'lodash') {
-      console.log('rebuilding micro-dash ...');
-      execSync('ng build micro-dash', { cwd: rootDir });
-    }
-    await buildAndExplore(`**/${base}.${library}.ts`);
+    const base = await getInput(
+      'Filename base (e.g. "map-values"), or "all" for all: ',
+    );
+    const library = await getInput(
+      'Which libraries ("m" for microdash, "l" for lodash, "ml" for both): ',
+    );
+    await runOnce(base, library);
   }
 }
 
-async function getFileBaseInput(): Promise<string> {
-  let base = await getInput(
-    'Filename base (e.g. "map-values"), or "all" for all: ',
-  );
-  if (base === 'all') {
-    base = '*';
+async function runOnce(rawBase: string, rawLibrary: string): Promise<void> {
+  const base = rawBase === 'all' ? '*' : rawBase;
+  const library = parseLibrary(rawLibrary);
+  if (library !== 'lodash') {
+    console.log('rebuilding micro-dash ...');
+    execSync('ng build micro-dash', { cwd: rootDir });
   }
-  return base;
+  await buildAndExplore(`**/${base}.${library}.ts`);
 }
 
-async function getLibraryInput(): Promise<string> {
-  let library = await getInput(
-    'Which libraries ("m" for microdash, "l" for lodash, "ml" for both): ',
-  );
+function parseLibrary(library: string): string {
   if (library.includes('m') && library.includes('l')) {
-    library = '*';
+    return '*';
   } else if (library.includes('l')) {
-    library = 'lodash';
+    return 'lodash';
   } else {
-    library = 'microdash';
+    return 'microdash';
   }
-  return library;
 }
 
 async function getInput(text: string): Promise<string> {
